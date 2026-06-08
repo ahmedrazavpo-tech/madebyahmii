@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Aura Farmers – Decision Making</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0e0b07;
+  --cream:   #f0e6cf;
+  --dim:     #a89070;
+  --gold:    #d4a847;
+  --red:     #c0392b;
+  --card-bg: #17120c;
+  --card-bd: rgba(212,168,71,0.18);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;}
+.page.active{display:block;}
+#main-site{display:block;}
+
+/* ── SLIDES ── */
+.slide{
+  width:100vw;height:100vh;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ════════════════════════════════
+   SLIDE 1 – HOME
+════════════════════════════════ */
+#slide-1{flex-direction:column;background:var(--bg);}
+
+/* paper texture */
+.s1-texture{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(212,168,71,0.06) 0%, transparent 70%),
+    repeating-linear-gradient(0deg,transparent,transparent 47px,rgba(240,230,207,0.025) 48px),
+    repeating-linear-gradient(90deg,transparent,transparent 47px,rgba(240,230,207,0.025) 48px);
+}
+
+/* floating meme doodles */
+.doodle{
+  position:absolute;font-size:2.5rem;z-index:1;pointer-events:none;
+  opacity:0.07;animation:floatDoodle 6s ease-in-out infinite;
+}
+.doodle:nth-child(1){top:8%;  left:4%;  animation-delay:0s;   font-size:3.5rem;}
+.doodle:nth-child(2){top:75%; left:6%;  animation-delay:1.4s; font-size:2rem;}
+.doodle:nth-child(3){top:12%; right:6%; animation-delay:0.7s; font-size:3rem;}
+.doodle:nth-child(4){top:70%; right:4%; animation-delay:2s;   font-size:2.5rem;}
+.doodle:nth-child(5){top:45%; left:2%;  animation-delay:3s;   font-size:1.8rem;}
+
+.s1-content{
+  position:relative;z-index:2;
+  text-align:center;padding:2rem;
+}
+
+.group-pill{
+  display:inline-block;
+  border:1px solid rgba(212,168,71,0.35);
+  padding:5px 22px;
+  font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2rem;
+  animation:fadeUp 0.7s ease both;
+}
+
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(4.5rem,13vw,11rem);
+  line-height:0.88;letter-spacing:0.01em;
+  color:var(--cream);
+  animation:fadeUp 0.7s 0.15s ease both;
+}
+.hero-title .gold{color:var(--gold);}
+.hero-title .red-stroke{
+  -webkit-text-stroke:2px var(--red);
+  color:transparent;
+}
+
+.hero-sub{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(0.95rem,2vw,1.25rem);
+  color:var(--dim);
+  margin-top:1.4rem;
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+
+/* footer bar */
+.footer-bar{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(14,11,7,0.8);
+  border-top:1px solid rgba(212,168,71,0.12);
+  padding:14px 36px;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:10;backdrop-filter:blur(8px);
+}
+.footer-bar span{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;}
+.fb-l,.fb-r{color:rgba(240,230,207,0.25);}
+.fb-c{color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.25em;}
+
+.scroll-hint{
+  position:absolute;bottom:58px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;z-index:10;
+  animation:nudge 2.5s ease-in-out infinite;
+}
+.scroll-hint span{font-size:0.6rem;letter-spacing:0.25em;color:rgba(240,230,207,0.2);text-transform:uppercase;}
+.scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,transparent,rgba(212,168,71,0.4));}
+
+/* ════════════════════════════════
+   SLIDE 2 – VIDEO
+════════════════════════════════ */
+#slide-2{background:#000;}
+
+.vid-wrap{position:absolute;inset:0;z-index:0;}
+.vid-wrap video{width:100%;height:100%;object-fit:cover;opacity:0.45;}
+
+.vid-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#100d08 0%,#1c1610 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+}
+.play-ring{
+  width:78px;height:78px;border-radius:50%;
+  border:2px solid rgba(212,168,71,0.45);
+  display:flex;align-items:center;justify-content:center;
+  animation:pulseRing 2.2s ease-in-out infinite;
+}
+.play-ring::after{
+  content:'';
+  border-left:26px solid var(--gold);
+  border-top:16px solid transparent;
+  border-bottom:16px solid transparent;
+  margin-left:6px;
+}
+.vid-label{font-size:0.7rem;letter-spacing:0.3em;color:rgba(240,230,207,0.25);text-transform:uppercase;}
+.vid-hint{font-size:0.6rem;color:rgba(240,230,207,0.15);}
+
+.vid-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,rgba(14,11,7,0.55) 0%,rgba(14,11,7,0.2) 50%,rgba(14,11,7,0.65) 100%);
+}
+.vid-content{
+  position:relative;z-index:2;text-align:center;padding:2rem;
+}
+.vid-eyebrow{
+  display:block;font-size:0.65rem;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.2rem;
+}
+.vid-content h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,8vw,7rem);line-height:0.93;color:var(--cream);
+}
+.vid-content p{
+  margin-top:1.4rem;font-size:clamp(0.88rem,1.5vw,1.05rem);
+  color:rgba(240,230,207,0.5);max-width:460px;margin-inline:auto;
+  font-family:'Playfair Display',serif;font-style:italic;
+}
+
+/* ════════════════════════════════
+   SLIDE 3 – SORRY + AI VOICE
+════════════════════════════════ */
+#slide-3{flex-direction:column;background:var(--bg);}
+
+.s3-glow{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 50% 50% at 25% 50%,rgba(192,57,43,0.07) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 50% at 75% 50%,rgba(212,168,71,0.05) 0%,transparent 70%);
+}
+
+.s3-content{position:relative;z-index:2;text-align:center;padding:2rem;max-width:860px;}
+
+.s3-emoji{font-size:3.8rem;display:block;margin-bottom:0.8rem;animation:wobble 0.6s ease-in-out infinite alternate;}
+
+.sorry-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(6rem,19vw,14rem);
+  line-height:0.82;color:var(--cream);
+  position:relative;display:inline-block;
+}
+.sorry-big::after{
+  content:'SORRY';
+  position:absolute;top:5px;left:5px;
+  color:var(--red);z-index:-1;opacity:0.45;
+}
+
+.s3-lines{
+  margin-top:1.8rem;
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(0.95rem,1.8vw,1.25rem);
+  color:var(--dim);line-height:1.7;
+}
+.s3-lines .highlight{color:var(--gold);}
+
+.voice-pill{
+  display:inline-flex;align-items:center;gap:9px;
+  border:1px solid rgba(212,168,71,0.25);
+  border-radius:100px;padding:8px 22px;
+  font-size:0.7rem;letter-spacing:0.18em;color:var(--gold);
+  margin-top:2rem;animation:glowPill 2.5s ease infinite;
+}
+.v-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink 1s ease infinite;}
+
+/* ════════════════════════════════
+   SLIDE 4 – VIDEO 2
+════════════════════════════════ */
+#slide-4{background:#000;}
+
+/* ════════════════════════════════
+   SLIDE 5 – MEET THE SQUAD
+════════════════════════════════ */
+#slide-5{
+  flex-direction:column;gap:2.5rem;padding:2rem;
+  background:var(--bg);
+}
+
+.squad-top{text-align:center;position:relative;z-index:2;}
+.squad-top h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,5vw,3.8rem);letter-spacing:0.18em;color:var(--cream);
+}
+.squad-top p{
+  font-family:'Playfair Display',serif;font-style:italic;
+  color:var(--dim);font-size:0.9rem;margin-top:0.4rem;
+}
+
+/* ── SQUAD CARDS ── */
+.squad-row{
+  display:flex;gap:1.8rem;justify-content:center;flex-wrap:wrap;
+  position:relative;z-index:2;
+}
+
+.s-card{
+  width:210px;cursor:pointer;position:relative;
+  /* idle float – each card has different delay */
+  animation:cardFloat 4s ease-in-out infinite;
+}
+.s-card:nth-child(1){animation-delay:0s;}
+.s-card:nth-child(2){animation-delay:1.3s;}
+.s-card:nth-child(3){animation-delay:2.6s;}
+
+/* pause float, do lift on hover */
+.s-card:hover{animation-play-state:paused;}
+
+.s-card-shell{
+  background:var(--card-bg);
+  border:1px solid var(--card-bd);
+  border-radius:3px;overflow:hidden;
+  position:relative;
+  transition:border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.23,1,0.32,1);
+}
+.s-card:hover .s-card-shell{
+  border-color:var(--gold);
+  box-shadow:0 0 28px rgba(212,168,71,0.18), 0 18px 36px rgba(0,0,0,0.5);
+  transform:translateY(-10px) scale(1.025);
+}
+
+/* shimmer sweep on hover */
+.s-card-shell::before{
+  content:'';
+  position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(to right,transparent,rgba(212,168,71,0.07),transparent);
+  transform:skewX(-18deg);
+  transition:left 0.55s ease;
+  z-index:3;pointer-events:none;
+}
+.s-card:hover .s-card-shell::before{left:130%;}
+
+/* image area */
+.s-img{
+  width:100%;height:220px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4.5rem;position:relative;overflow:hidden;
+  transition:filter 0.35s ease;
+}
+.s-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 45%,rgba(14,11,7,0.7));
+}
+.s-card:hover .s-img{filter:brightness(1.08);}
+
+/* placeholder colours – vivid so they pop against b/w theme */
+.c-umar {background:linear-gradient(135deg,#1a3520,#2e5c38);}
+.c-asad {background:linear-gradient(135deg,#3a1010,#6e2020);}
+.c-ahmad{background:linear-gradient(135deg,#0f1a30,#1e3a6e);}
+
+/* info block */
+.s-info{padding:1.1rem 1.1rem 1.3rem;}
+.s-role{
+  font-size:0.6rem;letter-spacing:0.32em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:5px;
+}
+.s-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.55rem;letter-spacing:0.07em;color:var(--cream);line-height:1;
+}
+.s-aka{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:0.75rem;color:rgba(240,230,207,0.35);margin-top:3px;
+}
+.s-traits{margin-top:0.75rem;display:flex;flex-direction:column;gap:4px;}
+.s-trait{
+  font-size:0.68rem;color:rgba(240,230,207,0.45);
+  display:flex;align-items:center;gap:6px;
+}
+.s-trait::before{content:'→';color:var(--gold);font-size:0.6rem;}
+
+/* click hint */
+.s-click{
+  position:absolute;bottom:0.8rem;right:0.9rem;
+  font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);opacity:0;transition:opacity 0.3s ease;
+}
+.s-card:hover .s-click{opacity:1;}
+
+/* ════════════════════════════════
+   SLIDE 6 – ENDING
+════════════════════════════════ */
+#slide-6{flex-direction:column;background:var(--bg);}
+
+.s6-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 55%,rgba(212,168,71,0.07) 0%,transparent 65%);
+}
+
+.s6-content{position:relative;z-index:2;text-align:center;padding:2rem;}
+
+.any-q{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,11vw,9.5rem);
+  line-height:0.88;color:var(--cream);
+}
+.any-q .gold{color:var(--gold);}
+
+.urdu-line{
+  font-size:clamp(1.1rem,2.5vw,1.7rem);
+  color:var(--gold);font-weight:700;margin-top:1rem;
+  letter-spacing:0.04em;
+}
+
+.funny-sub{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(0.9rem,1.8vw,1.2rem);
+  color:var(--dim);margin-top:1.4rem;line-height:1.6;
+}
+
+.extra-jokes{
+  margin-top:1.6rem;font-size:0.82rem;
+  color:rgba(240,230,207,0.22);letter-spacing:0.05em;
+}
+
+.fin-badge{
+  margin-top:2.8rem;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:0.85rem;letter-spacing:0.45em;
+  color:rgba(212,168,71,0.25);
+}
+
+/* ════════════════════════════════
+   SLIDE DOTS (right side)
+════════════════════════════════ */
+#slide-dots{
+  position:fixed;right:1.6rem;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:9px;z-index:60;
+}
+.s-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(240,230,207,0.18);cursor:pointer;
+  transition:all 0.3s ease;
+}
+.s-dot.on{background:var(--gold);transform:scale(1.7);}
+
+/* ════════════════════════════════
+   PERSON PAGES
+════════════════════════════════ */
+.p-page{min-height:100vh;background:var(--bg);}
+
+.back-btn{
+  position:fixed;top:1.8rem;left:1.8rem;z-index:100;
+  background:rgba(14,11,7,0.75);
+  border:1px solid rgba(212,168,71,0.2);
+  color:var(--cream);padding:9px 20px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;
+  cursor:pointer;backdrop-filter:blur(8px);
+  transition:all 0.28s ease;
+}
+.back-btn:hover{background:var(--gold);color:#0e0b07;border-color:var(--gold);}
+
+/* hero banner */
+.p-hero{
+  width:100%;min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  padding:6rem 2rem 4rem;
+}
+.p-hero-bg{position:absolute;inset:0;z-index:0;}
+.p-hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(135deg,rgba(14,11,7,0.93) 0%,rgba(14,11,7,0.72) 100%);
+}
+.p-hero-body{position:relative;z-index:2;max-width:860px;width:100%;}
+
+.p-eyebrow{
+  font-size:0.65rem;letter-spacing:0.38em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.9rem;
+  display:flex;align-items:center;gap:10px;
+}
+.p-eyebrow::before{content:'';display:inline-block;width:28px;height:1px;background:var(--gold);}
+
+.p-name-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,10vw,7.5rem);
+  line-height:0.88;color:var(--cream);letter-spacing:-0.01em;
+}
+
+.p-tagline{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(0.95rem,1.8vw,1.2rem);
+  color:var(--dim);margin-top:1.2rem;margin-bottom:2.5rem;
+}
+
+.voice-bar{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(212,168,71,0.07);
+  border:1px solid rgba(212,168,71,0.18);
+  padding:9px 20px;
+  font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);
+}
+.waves{display:flex;gap:3px;align-items:center;height:18px;}
+.w{width:3px;border-radius:2px;background:var(--gold);animation:wavBar 1s ease-in-out infinite;}
+.w:nth-child(1){height:6px; animation-delay:0s;}
+.w:nth-child(2){height:14px;animation-delay:0.1s;}
+.w:nth-child(3){height:10px;animation-delay:0.2s;}
+.w:nth-child(4){height:18px;animation-delay:0.3s;}
+.w:nth-child(5){height:8px; animation-delay:0.4s;}
+
+/* hero tint per person */
+.bg-umar {background:linear-gradient(135deg,#0a1a0d,#0e1a10);}
+.bg-asad {background:linear-gradient(135deg,#1a0808,#1a0a0a);}
+.bg-ahmad{background:linear-gradient(135deg,#08080f,#0a0a18);}
+
+/* ── TOPIC CONTENT ── */
+.topics-wrap{padding:5rem 2rem;max-width:860px;margin:0 auto;}
+
+.t-block{margin-bottom:4.5rem;padding-bottom:4.5rem;border-bottom:1px solid rgba(240,230,207,0.05);}
+.t-block:last-child{border-bottom:none;}
+
+.t-num{
+  font-size:0.62rem;letter-spacing:0.38em;text-transform:uppercase;
+  color:rgba(240,230,207,0.18);margin-bottom:0.4rem;
+}
+.t-head{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,5vw,3.2rem);
+  line-height:1;color:var(--cream);letter-spacing:0.02em;margin-bottom:1.2rem;
+}
+.t-head .g{color:var(--gold);}
+
+.t-intro{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(0.95rem,1.5vw,1.05rem);
+  color:var(--dim);line-height:1.8;margin-bottom:2rem;
+}
+
+.c-grid{display:grid;gap:1.2rem;}
+.two{grid-template-columns:1fr 1fr;}
+@media(max-width:580px){.two{grid-template-columns:1fr;}}
+
+.c-card{
+  background:var(--card-bg);
+  border:1px solid rgba(240,230,207,0.05);
+  padding:1.6rem;position:relative;
+  transition:border-color 0.3s ease,transform 0.3s ease;
+}
+.c-card:hover{border-color:rgba(212,168,71,0.22);transform:translateX(5px);}
+.c-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--gold);opacity:0;transition:opacity 0.3s ease;
+}
+.c-card:hover::before{opacity:1;}
+
+.c-tag{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;}
+.c-title{
+  font-family:'Bebas Neue',sans-serif;font-size:1.3rem;
+  letter-spacing:0.05em;color:var(--cream);margin-bottom:0.6rem;
+}
+.c-body{font-size:0.88rem;color:rgba(240,230,207,0.5);line-height:1.7;}
+.c-body strong{color:rgba(240,230,207,0.78);font-weight:600;}
+.c-body em{color:var(--gold);font-style:normal;}
+
+/* ── SCANLINE ── */
+.scanline{
+  position:fixed;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,rgba(212,168,71,0.04),transparent);
+  pointer-events:none;z-index:9999;
+  animation:scan 10s linear infinite;
+}
+
+/* ════════════════════════════════
+   KEYFRAMES
+════════════════════════════════ */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes nudge{
+  0%,100%{transform:translateX(-50%) translateY(0);}
+  50%{transform:translateX(-50%) translateY(-8px);}
+}
+@keyframes floatDoodle{
+  0%,100%{transform:translateY(0) rotate(-8deg);}
+  50%{transform:translateY(-14px) rotate(-4deg);}
+}
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+@keyframes pulseRing{
+  0%,100%{box-shadow:0 0 0 0 rgba(212,168,71,0);}
+  50%{box-shadow:0 0 0 10px rgba(212,168,71,0.08);}
+}
+@keyframes glowPill{
+  0%,100%{box-shadow:0 0 0 rgba(212,168,71,0);}
+  50%{box-shadow:0 0 16px rgba(212,168,71,0.15);}
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+@keyframes wobble{from{transform:rotate(-6deg);}to{transform:rotate(6deg);}}
+@keyframes wavBar{0%,100%{transform:scaleY(0.4);}50%{transform:scaleY(1);}}
+@keyframes scan{
+  0%{transform:translateY(-100vh);}
+  100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<!-- ██████████████████████████████
+     MAIN SITE
+██████████████████████████████ -->
+<div id="main-site" class="page active">
+
+  <!-- slide dots -->
+  <div id="slide-dots">
+    <div class="s-dot on"  onclick="goSlide(0)"></div>
+    <div class="s-dot"     onclick="goSlide(1)"></div>
+    <div class="s-dot"     onclick="goSlide(2)"></div>
+    <div class="s-dot"     onclick="goSlide(3)"></div>
+    <div class="s-dot"     onclick="goSlide(4)"></div>
+    <div class="s-dot"     onclick="goSlide(5)"></div>
+  </div>
+
+  <!-- ── SLIDE 1 : HOME ── -->
+  <div class="slide" id="slide-1">
+    <div class="s1-texture"></div>
+
+    <!-- floating doodles -->
+    <span class="doodle">😂</span>
+    <span class="doodle">🧠</span>
+    <span class="doodle">🇵🇰</span>
+    <span class="doodle">💀</span>
+    <span class="doodle">🔥</span>
+
+    <div class="s1-content">
+      <div class="group-pill">The Aura Farmers &nbsp;·&nbsp; Backbenchers &nbsp;·&nbsp; BBA</div>
+
+      <h1 class="hero-title">
+        DECISION<br>
+        <span class="gold">MAKING</span>
+      </h1>
+
+      <p class="hero-sub">
+        A Pakistani meme-powered management presentation<br>
+        brought to you by three guys who sat in the back<br>
+        <em>and somehow still studied</em> 💀
+      </p>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <div class="footer-bar">
+      <span class="fb-l">Management Studies</span>
+      <span class="fb-c">The Aura Farmers</span>
+      <span class="fb-r">2024 – 2025</span>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 2 : VIDEO 1 ── -->
+  <div class="slide" id="slide-2">
+    <div class="vid-wrap" id="vid-wrap-1">
+      <!-- SWAP: replace div below with <video src="video1.mp4" loop playsinline></video> -->
+      <div class="vid-placeholder">
+        <div class="play-ring"></div>
+        <p class="vid-label">Your Video Goes Here</p>
+        <p class="vid-hint">Replace this div with &lt;video src="video1.mp4"&gt;</p>
+      </div>
+    </div>
+    <div class="vid-overlay"></div>
+    <div class="vid-content">
+      <span class="vid-eyebrow">Scene 01 &nbsp;·&nbsp; Intro Vibes</span>
+      <h2>THE ART OF<br>DECIDING</h2>
+      <p>Because "eeny meeny miny moe"<br>is not a recognised managerial framework 😭</p>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 3 : SORRY + AI VOICE ── -->
+  <div class="slide" id="slide-3">
+    <div class="s3-glow"></div>
+    <div class="s3-content">
+      <span class="s3-emoji">😅</span>
+      <div class="sorry-big">SORRY!</div>
+      <p class="s3-lines">
+        We know... backbenchers presenting is sus.<br>
+        But hey — we <span class="highlight">actually opened the book</span> this time.<br>
+        Like, it was closed again in 10 minutes, but still. Growth. 📖
+      </p>
+      <div class="voice-pill">
+        <span class="v-dot"></span>
+        AI Girl Voice Playing
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 4 : VIDEO 2 ── -->
+  <div class="slide" id="slide-4">
+    <div class="vid-wrap" id="vid-wrap-2">
+      <!-- SWAP: replace div below with <video src="video2.mp4" loop playsinline></video> -->
+      <div class="vid-placeholder">
+        <div class="play-ring"></div>
+        <p class="vid-label">Your Video Goes Here</p>
+        <p class="vid-hint">Replace this div with &lt;video src="video2.mp4"&gt;</p>
+      </div>
+    </div>
+    <div class="vid-overlay"></div>
+    <div class="vid-content">
+      <span class="vid-eyebrow">Scene 02 &nbsp;·&nbsp; Theory Time</span>
+      <h2>TYPES &amp;<br>CONDITIONS</h2>
+      <p>From perfectly rational decisions<br>to "bhai kuch bhi ho jayey" mode 🤷‍♂️</p>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 5 : SQUAD ── -->
+  <div class="slide" id="slide-5">
+    <div class="squad-top">
+      <h2>MEET THE SQUAD</h2>
+      <p>Three backbenchers. One slide deck. Zero chill. — Click a card 👇</p>
+    </div>
+
+    <div class="squad-row">
+
+      <!-- UMAR -->
+      <div class="s-card" onclick="openPerson('umar')">
+        <div class="s-card-shell">
+          <div class="s-img c-umar">🧠</div>
+          <div class="s-info">
+            <div class="s-role">Idea Generator</div>
+            <div class="s-name">UMAR</div>
+            <div class="s-aka">"The Brain of the Operation"</div>
+            <div class="s-traits">
+              <div class="s-trait">Overthinks professionally</div>
+              <div class="s-trait">100 ideas — 1 actually works</div>
+              <div class="s-trait">Chief Decision Theorist</div>
+            </div>
+          </div>
+          <div class="s-click">Open →</div>
+        </div>
+      </div>
+
+      <!-- ASADULLAH -->
+      <div class="s-card" onclick="openPerson('asad')">
+        <div class="s-card-shell">
+          <div class="s-img c-asad">🎭</div>
+          <div class="s-info">
+            <div class="s-role">The Entertainer</div>
+            <div class="s-name">ASADULLAH</div>
+            <div class="s-aka">"Bahngo" · Class Vibe Officer</div>
+            <div class="s-traits">
+              <div class="s-trait">Makes boring slides funny</div>
+              <div class="s-trait">Expert dramatic pauses</div>
+              <div class="s-trait">Certified chaos agent</div>
+            </div>
+          </div>
+          <div class="s-click">Open →</div>
+        </div>
+      </div>
+
+      <!-- AHMAD -->
+      <div class="s-card" onclick="openPerson('ahmad')">
+        <div class="s-card-shell">
+          <div class="s-img c-ahmad">⚡</div>
+          <div class="s-info">
+            <div class="s-role">The Mastermind</div>
+            <div class="s-name">AHMAD</div>
+            <div class="s-aka">"Ahmii" · The Silent Closer</div>
+            <div class="s-traits">
+              <div class="s-trait">Ends every topic smoothly</div>
+              <div class="s-trait">Strategically unpredictable</div>
+              <div class="s-trait">Backup plan for everything</div>
+            </div>
+          </div>
+          <div class="s-click">Open →</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SLIDE 6 : END ── -->
+  <div class="slide" id="slide-6">
+    <div class="s6-glow"></div>
+    <div class="s6-content">
+      <div class="any-q">ANY<br><span class="gold">QUESTIONS?</span></div>
+      <div class="urdu-line">Agr hai to Teacher Se Pouch La... 😂</div>
+      <div class="funny-sub">
+        We explained everything we knew.<br>
+        Which was surprisingly a lot — we impressed ourselves ngl.
+      </div>
+      <div class="extra-jokes">
+        (Backbenchers have left the chat) &nbsp;·&nbsp;
+        Sir please thori mercy marks 🥺 &nbsp;·&nbsp;
+        JazakAllah for surviving this
+      </div>
+      <div class="fin-badge">The Aura Farmers &nbsp;·&nbsp; FIN.</div>
+    </div>
+  </div>
+
+</div><!-- /main-site -->
+
+
+<!-- ██████████████████████████████
+     PAGE: UMAR
+██████████████████████████████ -->
+<div id="page-umar" class="page p-page">
+  <button class="back-btn" onclick="closePerson()">← Back</button>
+
+  <div class="p-hero">
+    <div class="p-hero-bg bg-umar"></div>
+    <div class="p-hero-overlay"></div>
+    <div class="p-hero-body">
+      <div class="p-eyebrow">Idea Generator &nbsp;·&nbsp; Topics 1 &amp; 2</div>
+      <div class="p-name-big">UMAR<br><span style="color:#7fff7f;">PRESENTS</span></div>
+      <div class="p-tagline">"The Brain has entered the chat — brace yourselves" 🧠</div>
+      <div class="voice-bar">
+        <div class="waves"><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div></div>
+        AI Voice Active
+      </div>
+    </div>
+  </div>
+
+  <div class="topics-wrap">
+
+    <!-- TOPIC 1: What is Decision Making -->
+    <div class="t-block">
+      <div class="t-num">Topic 01</div>
+      <div class="t-head">WHAT IS <span class="g">DECISION MAKING?</span></div>
+      <div class="t-intro">
+        Decision making is the process of identifying a problem, generating alternatives, evaluating them, and picking the best one. It is literally the manager's whole job. Without it they're just a person with a fancy title. 😅
+      </div>
+      <div class="c-grid two">
+        <div class="c-card">
+          <div class="c-tag">The Official Definition</div>
+          <div class="c-title">What It Actually Is</div>
+          <div class="c-body">
+            Decision making is the <strong>cognitive and managerial process</strong> of identifying a problem, generating alternatives, evaluating options, and choosing the most suitable course of action.<br><br>
+            It is the foundation of every managerial function — planning, organising, leading, controlling.<br><br>
+            Simple version: <em>"Sochna, Chuno, Karo."</em> Think → Choose → Act. 🎯
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Core Elements</div>
+          <div class="c-title">What Makes a Decision?</div>
+          <div class="c-body">
+            <strong>1. Problem Recognition</strong> — something is wrong or could be better.<br><br>
+            <strong>2. Alternatives</strong> — at least two options must exist. One option = no decision.<br><br>
+            <strong>3. Selection</strong> — choose one option based on logic, data, or gut.<br><br>
+            <strong>4. Commitment</strong> — act on it and own the result. No blaming the group. 😂
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 2: 4 Ways Managers Decide -->
+    <div class="t-block">
+      <div class="t-num">Topic 02</div>
+      <div class="t-head">4 WAYS MANAGERS <span class="g">DECIDE</span></div>
+      <div class="t-intro">
+        No single formula exists. Different managers, different situations, different brain capacity levels — here are the four real approaches:
+      </div>
+      <div class="c-grid">
+        <div class="c-card">
+          <div class="c-tag">Approach 01</div>
+          <div class="c-title">Rational Decision Making</div>
+          <div class="c-body">
+            The classic textbook method. Step-by-step, fully logical:<br>
+            ① Define the problem → ② List all alternatives → ③ Evaluate each → ④ Pick the best → ⑤ Implement → ⑥ Review.<br><br>
+            <strong>Best for:</strong> High-stakes decisions with full information available.<br>
+            <strong>Real talk:</strong> Rarely possible in real life because nobody has all the data. But we still write it in the exam. 📝
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Approach 02</div>
+          <div class="c-title">Bounded Rationality</div>
+          <div class="c-body">
+            Introduced by <strong>Herbert Simon</strong>. Managers want to be rational but face limits — limited time, limited info, limited brainpower. So they <em>satisfice</em>: pick the first option that's "good enough."<br><br>
+            Pakistani translation: <em>"Yaar time nahi hai, yeh theek hai chalo."</em> 😅<br><br>
+            <strong>Key term:</strong> Satisficing = Satisfy + Suffice. Remembered? Good. 🧠
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Approach 03</div>
+          <div class="c-title">Intuitive Decision Making</div>
+          <div class="c-body">
+            No spreadsheets, no analysis — pure gut feeling based on years of experience. This is NOT guessing. It is expertise compressed into instinct.<br><br>
+            Experienced managers develop an inner radar that detects the right move faster than any model.<br><br>
+            <strong>Best for:</strong> High-pressure, time-sensitive situations.<br>
+            <strong>Example:</strong> A veteran trader sensing a crash before the numbers confirm it.
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Approach 04</div>
+          <div class="c-title">Evidence-Based Decision Making</div>
+          <div class="c-body">
+            Hard data only. No opinions, no feelings, no "mujhe lagta hai." Verified facts and measurable evidence drive every call.<br><br>
+            Collect data → Analyse → Spot patterns → Decide → Measure outcome.<br><br>
+            <strong>Best for:</strong> Operations, HR policy, marketing campaigns.<br>
+            <strong>Example:</strong> A hospital using patient data to improve treatment protocols. Solid. Legit. 💪
+          </div>
+        </div>
+      </div>
+      <div class="c-card" style="margin-top:1.2rem;">
+        <div class="c-tag">Umar's Cheat Sheet</div>
+        <div class="c-title">Summary in 4 Lines 📋</div>
+        <div class="c-body">
+          <strong>Rational</strong> → Full analysis, all steps, perfect logic. Textbook answer. ✅<br>
+          <strong>Bounded Rational</strong> → Good enough pick when time/info is short. "Chalega." ⏱️<br>
+          <strong>Intuitive</strong> → Experience-based gut. Fast, powerful, surprisingly accurate. 🎯<br>
+          <strong>Evidence-Based</strong> → Numbers first, always. Trust data not opinions. 📊<br><br>
+          <em>Real managers use all four depending on the situation. That's literally the skill. 🧠</em>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /page-umar -->
+
+
+<!-- ██████████████████████████████
+     PAGE: ASADULLAH
+██████████████████████████████ -->
+<div id="page-asad" class="page p-page">
+  <button class="back-btn" onclick="closePerson()">← Back</button>
+
+  <div class="p-hero">
+    <div class="p-hero-bg bg-asad"></div>
+    <div class="p-hero-overlay"></div>
+    <div class="p-hero-body">
+      <div class="p-eyebrow">The Entertainer &nbsp;·&nbsp; Topics 3 &amp; 4</div>
+      <div class="p-name-big">ASADULLAH<br><span style="color:#ff7f7f;">AP BHE A GAYOO!</span></div>
+      <div class="p-tagline">"Bahngo has joined — things just got 10× more interesting" 🎭</div>
+      <div class="voice-bar">
+        <div class="waves"><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div></div>
+        AI Voice Active
+      </div>
+    </div>
+  </div>
+
+  <div class="topics-wrap">
+
+    <!-- TOPIC 3: Types of Decisions -->
+    <div class="t-block">
+      <div class="t-num">Topic 03</div>
+      <div class="t-head">TYPES OF <span class="g">DECISIONS</span></div>
+      <div class="t-intro">
+        Not all decisions are equal. Some are easy like breathing, some will keep you up at 3am. Asadullah breaks it down. 🎭
+      </div>
+      <div class="c-grid two">
+        <div class="c-card">
+          <div class="c-tag">Type 01</div>
+          <div class="c-title">Programmed Decisions</div>
+          <div class="c-body">
+            <strong>Routine, repetitive, already solved.</strong> Rules and policies handle these automatically. No deep thinking needed — the SOP takes over.<br><br>
+            <em>It's basically autocomplete for management. 😎</em><br><br>
+            <strong>Examples:</strong> Reordering stock when it hits 100 units, approving leave under 3 days, giving loyal-customer discounts.
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Type 02</div>
+          <div class="c-title">Non-Programmed Decisions</div>
+          <div class="c-body">
+            <strong>Unique, complex, no playbook.</strong> Every situation is new. Requires actual thinking, creativity, and sometimes courage.<br><br>
+            <em>Yahan pe dimag lagana parta hai! 🧠🔥</em><br><br>
+            <strong>Examples:</strong> Entering a new market, responding to a surprise competitor move, hiring a senior executive.
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Type 03</div>
+          <div class="c-title">Strategic Decisions</div>
+          <div class="c-body">
+            Made at <strong>top management level</strong>. Long-term, organisation-wide, hard to reverse. The CEO / Board handles these.<br><br>
+            <strong>Examples:</strong> Merging with another company, pivoting the business model, entering a new industry.
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Type 04</div>
+          <div class="c-title">Operational Decisions</div>
+          <div class="c-body">
+            Made at <strong>lower/middle management level</strong>. Day-to-day, short-term, reversible if needed.<br><br>
+            <strong>Examples:</strong> Setting the daily work schedule, assigning tasks, managing shift timings.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 4: Decision Making Process -->
+    <div class="t-block">
+      <div class="t-num">Topic 04</div>
+      <div class="t-head">THE DECISION-MAKING <span class="g">PROCESS</span></div>
+      <div class="t-intro">
+        Asadullah's six-step fun guide to how managers actually go through a decision — in order, with no skipping. (Unlike us with the syllabus 😭)
+      </div>
+      <div class="c-grid">
+        <div class="c-card">
+          <div class="c-tag">Step 1</div>
+          <div class="c-title">Identify the Problem</div>
+          <div class="c-body">Recognise that a gap exists between current state and desired state. <strong>No problem = no decision needed.</strong> First step, don't skip it.</div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Step 2</div>
+          <div class="c-title">Identify Decision Criteria</div>
+          <div class="c-body">What factors matter? Cost? Speed? Quality? Employee morale? Define criteria <strong>before</strong> looking at options — otherwise bias enters the chat.</div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Step 3</div>
+          <div class="c-title">Weight the Criteria</div>
+          <div class="c-body">Not everything matters equally. Assign relative weights. Cost 40%, quality 35%, speed 25%. <em>Math has entered the chat.</em> 📐</div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Step 4</div>
+          <div class="c-title">Develop Alternatives</div>
+          <div class="c-body">List all viable options. No judging yet. Brainstorm freely — even the wild ideas. Sometimes a wild idea leads to the best solution.</div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Step 5</div>
+          <div class="c-title">Analyse Alternatives</div>
+          <div class="c-body">Score each option against each weighted criterion. Which one performs best overall? This is where the maths pays off. 📊</div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Step 6</div>
+          <div class="c-title">Select → Implement → Evaluate</div>
+          <div class="c-body">Choose the winner. Implement it. Measure the outcome. Was the decision right? <strong>Feedback closes the loop.</strong> If it flopped — go back to step 1 😭</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /page-asad -->
+
+
+<!-- ██████████████████████████████
+     PAGE: AHMAD
+██████████████████████████████ -->
+<div id="page-ahmad" class="page p-page">
+  <button class="back-btn" onclick="closePerson()">← Back</button>
+
+  <div class="p-hero">
+    <div class="p-hero-bg bg-ahmad"></div>
+    <div class="p-hero-overlay"></div>
+    <div class="p-hero-body">
+      <div class="p-eyebrow">The Mastermind &nbsp;·&nbsp; Topic 5 — The Finale</div>
+      <div class="p-name-big">AHMAD<br><span style="color:#9f9fff;">"AHMII"</span></div>
+      <div class="p-tagline">"The mastermind closes the show — it ends here, beautifully" ⚡</div>
+      <div class="voice-bar">
+        <div class="waves"><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div></div>
+        AI Voice Active
+      </div>
+    </div>
+  </div>
+
+  <div class="topics-wrap">
+
+    <!-- TOPIC 5: Conditions -->
+    <div class="t-block">
+      <div class="t-num">Topic 05</div>
+      <div class="t-head">CONDITIONS OF <span class="g">DECISION MAKING</span></div>
+      <div class="t-intro">
+        Ahmad brings it home: the environment surrounding a decision matters as much as the decision itself. Three conditions exist — and they determine everything. 🌍
+      </div>
+      <div class="c-grid">
+        <div class="c-card">
+          <div class="c-tag">Condition 01</div>
+          <div class="c-title">Certainty ✅</div>
+          <div class="c-body">
+            The manager <strong>knows exactly what will happen</strong> for each alternative. All information is available. Outcomes are 100% predictable.<br><br>
+            <strong>Characteristics:</strong> Complete info · Predictable outcome · Minimal risk · Rare in real business.<br><br>
+            <strong>Example:</strong> A bank calculating the exact return on a fixed-rate government bond. Certain. Clean. Done.<br><br>
+            <em>Paradise for managers. Almost never exists. 😂</em>
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Condition 02</div>
+          <div class="c-title">Risk ⚖️</div>
+          <div class="c-body">
+            The manager can <strong>estimate probabilities</strong> of outcomes based on historical data or analysis — but cannot be 100% sure. Most common condition in real business.<br><br>
+            <strong>Characteristics:</strong> Partial info · Probable outcomes · Expected value can be calculated · Common in strategy.<br><br>
+            <strong>Example:</strong> A pharma company with 70% clinical trial success. Still not certain — but calculated.<br><br>
+            <em>Yahan risk lena parta hai, but calculated! 💪</em>
+          </div>
+        </div>
+        <div class="c-card">
+          <div class="c-tag">Condition 03</div>
+          <div class="c-title">Uncertainty 🌪️</div>
+          <div class="c-body">
+            The manager <strong>cannot even estimate probabilities.</strong> No relevant data, no patterns, no clue. The situation is completely unpredictable. Requires creativity, boldness, and sometimes prayer. 🤲<br><br>
+            <strong>Characteristics:</strong> Minimal/no info · Completely unknown outcomes · High ambiguity · Demands bold judgement.<br><br>
+            <strong>Example:</strong> A startup launching an entirely new product in a market that literally doesn't exist yet.<br><br>
+            <em>Bhai, andheron mein teer chalaate hain. 🎯😅</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="c-card" style="margin-top:1.2rem;">
+        <div class="c-tag">Ahmii's Final Cheat Sheet</div>
+        <div class="c-title">Conditions — Done & Dusted 📊</div>
+        <div class="c-body">
+          <strong>Certainty</strong> → Know EXACTLY what happens. Rare luxury. Just execute. ✅<br><br>
+          <strong>Risk</strong> → Know the PROBABILITIES. Use data, calculate expected value, manage it. ⚖️<br><br>
+          <strong>Uncertainty</strong> → Know NOTHING. Be bold, trust judgment, adapt fast, make dua. 🌪️<br><br>
+          <em>Real-world managers live mostly between Risk and Uncertainty. That's why this topic exists. That's why we studied it. That's why we're here presenting. You're welcome, sir. 😎</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- Closing -->
+    <div class="t-block" style="text-align:center;border-bottom:none;padding-bottom:2rem;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,7vw,4.5rem);color:rgba(240,230,207,0.07);letter-spacing:0.3em;">AND THAT'S A WRAP 🎬</div>
+      <div style="font-family:'Playfair Display',serif;font-style:italic;color:var(--dim);margin-top:1rem;font-size:0.95rem;line-height:1.7;">
+        From The Aura Farmers — with love, memes, and last-minute preparation. 🙏
+      </div>
+      <button onclick="closePerson()" style="margin-top:2rem;background:var(--gold);color:#0e0b07;border:none;padding:13px 30px;font-family:'DM Sans',sans-serif;font-size:0.72rem;letter-spacing:0.28em;text-transform:uppercase;cursor:pointer;font-weight:700;transition:opacity 0.2s ease;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">← Back to Main Show</button>
+    </div>
+
+  </div>
+</div><!-- /page-ahmad -->
+
+
+<script>
+/* ── SLIDE IDS ── */
+const SLIDES = ['slide-1','slide-2','slide-3','slide-4','slide-5','slide-6'];
+const dots   = document.querySelectorAll('.s-dot');
+
+function goSlide(i){
+  const el = document.getElementById(SLIDES[i]);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+
+/* update dots on scroll */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const i = SLIDES.indexOf(e.target.id);
+      if(i!==-1){ dots.forEach(d=>d.classList.remove('on')); dots[i].classList.add('on'); }
+    }
+  });
+},{threshold:0.5});
+SLIDES.forEach(id=>{ const el=document.getElementById(id); if(el) io.observe(el); });
+
+/* keyboard nav */
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('#main-site.active')===null) return;
+  const cur = SLIDES.findIndex(id=>{
+    const r=document.getElementById(id)?.getBoundingClientRect();
+    return r && r.top>-120 && r.top<window.innerHeight/2;
+  });
+  if(e.key==='ArrowDown'&&cur<SLIDES.length-1) goSlide(cur+1);
+  if(e.key==='ArrowUp'  &&cur>0)               goSlide(cur-1);
+});
+
+/* ── SPEECH ── */
+let voiceDone = {};
+const VOICES = {
+  umar:  "This topic is assigned to Umar — come on, present it please!",
+  asad:  "Asadullah Bhango! Ap bhi aa gayoo! Welcome — show them what you've got!",
+  ahmad: "Ahmad, come on please — end the topics and the presentation. We're counting on you, Ahmii!"
+};
+const SORRY_TEXT = "Oh no... sorry, sorry! We know we are the backbenchers. But hey — at least we showed up today. That counts for something, right? Maybe? Please?";
+let sorryDone = false;
+
+function speak(text, pitch=1.35, rate=0.9){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate=rate; u.pitch=pitch; u.volume=1;
+  const tryIt=()=>{
+    const vv=window.speechSynthesis.getVoices();
+    let fv=vv.find(v=>/samantha|karen|victoria|zira|female|woman/i.test(v.name));
+    if(!fv) fv=vv.find(v=>v.lang.startsWith('en'))||vv[0];
+    if(fv) u.voice=fv;
+    window.speechSynthesis.speak(u);
+  };
+  window.speechSynthesis.getVoices().length ? tryIt() : (window.speechSynthesis.onvoiceschanged=tryIt);
+}
+
+/* slide 3 voice on scroll */
+const s3 = document.getElementById('slide-3');
+const s3io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting && e.intersectionRatio>=0.1 && !sorryDone){
+      sorryDone=true;
+      setTimeout(()=>speak(SORRY_TEXT),400);
+    }
+  });
+},{threshold:[0.1]});
+if(s3) s3io.observe(s3);
+
+/* ── PERSON PAGES ── */
+function openPerson(who){
+  window.scrollTo(0,0);
+  document.getElementById('main-site').style.display='none';
+  document.getElementById('main-site').classList.remove('active');
+  document.getElementById('slide-dots').style.display='none';
+
+  const pg = document.getElementById('page-'+who);
+  pg.style.display='block';
+  pg.classList.add('active');
+
+  if(!voiceDone[who]){
+    voiceDone[who]=true;
+    setTimeout(()=>speak(VOICES[who]),700);
+  }
+}
+
+function closePerson(){
+  window.speechSynthesis.cancel();
+  window.scrollTo(0,0);
+  ['umar','asad','ahmad'].forEach(w=>{
+    const p=document.getElementById('page-'+w);
+    p.style.display='none'; p.classList.remove('active');
+  });
+  const ms=document.getElementById('main-site');
+  ms.style.display='block'; ms.classList.add('active');
+  document.getElementById('slide-dots').style.display='flex';
+}
+
+/* preload voices */
+window.addEventListener('load',()=>{ if('speechSynthesis' in window) window.speechSynthesis.getVoices(); });
+</script>
+</body>
+</html>
